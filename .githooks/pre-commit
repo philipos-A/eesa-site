@@ -1,0 +1,3 @@
+#!/bin/sh
+# Block commits that fail oxlint (anti-slop) or eslint.
+npm run lint --silent

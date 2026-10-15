@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* EESA follows the visitor's light or dark setting.
+   Green is the one interface accent; the full flag palette (green, yellow, red, Eritrean blue)
+   appears only inside tibeb patterns, the woven borders on Habesha cloth. */
+:root {
+  --bg: #f3f4ef;
+  --bg-2: #e8eae2;
+  --card: #fbfbf8;
+  --line: rgb(15 26 20 / 0.12);
+  --text: #0f1a14;
+  --muted: #4c5a51;
+  --accent: #0a7a3c;
+  --accent-ink: #f3f4ef;
+  --t-green: #078930;
+  --t-yellow: #f5c518;
+  --t-red: #da121a;
+  --t-blue: #4189dd;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c120e;
+    --bg-2: #131b16;
+    --card: #17201a;
+    --line: rgb(238 241 234 / 0.12);
+    --text: #eef1ea;
+    --muted: #a3b0a7;
+    --accent: #3cc46f;
+    --accent-ink: #0c120e;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-t-green: var(--t-green);
+  --color-t-yellow: var(--t-yellow);
+  --color-t-red: var(--t-red);
+  --color-t-blue: var(--t-blue);
+  --font-sans: var(--font-geist), var(--font-ethiopic);
+  --font-display: var(--font-bricolage), var(--font-ethiopic);
+  --font-ethiopic: var(--font-ethiopic);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--bg);
+}
+
+body {
+  color: var(--text);
+  font-family: var(--font-geist), var(--font-ethiopic), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.display {
+  font-family: var(--font-bricolage), var(--font-ethiopic), sans-serif;
+  font-weight: 700;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.geez {
+  font-family: var(--font-ethiopic), sans-serif;
+}
+
+/* Opening sequence (see components/intro.tsx). */
+html.intro .intro-curtain {
+  display: flex;
+}
+html.intro body {
+  overflow: hidden;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* The one marquee: a ribbon of fidel. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 60s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
