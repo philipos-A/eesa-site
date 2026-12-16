@@ -34,9 +34,13 @@ export function Buna() {
                 aria-controls="buna-panel"
                 onClick={() => setActive(i)}
                 onKeyDown={(e) => {
-                  if (e.key === "ArrowRight") setActive((active + 1) % rounds.length);
+                  const next = e.key === "ArrowRight" ? (active + 1) % rounds.length : e.key === "ArrowLeft" ? (active + rounds.length - 1) % rounds.length : e.key === "Home" ? 0 : e.key === "End" ? rounds.length - 1 : null;
 
-                  if (e.key === "ArrowLeft") setActive((active + rounds.length - 1) % rounds.length);
+                  if (next === null) return;
+
+                  e.preventDefault();
+                  setActive(next);
+                  document.getElementById(`tab-${rounds[next].am}`)?.focus();
                 }}
                 tabIndex={i === active ? 0 : -1}
                 className="relative rounded-full px-3 py-2.5 text-sm font-semibold"
